@@ -1,28 +1,21 @@
 class Solution {
 public:
     int removeDuplicates(vector<int>& nums) {
-         map<int, int> mp;
+        int n = nums.size();
 
-        for (int num : nums) {
-
-            mp[num]++;
-
+        if(n==0){
+            return 0;
         }
 
-        int i = 0;
+        int uniquePosition = 1;
 
-        for (auto it : mp) {
-
-            nums[i] = it.first;
-
-            i++;
-
+        for(int current= 1; current < n; current++){
+            if(nums[current] != nums[uniquePosition-1]){
+                nums[uniquePosition] = nums[current];
+                uniquePosition++;
+            }
+            
         }
-
-        return i;
-
-    
-
-       
+        return uniquePosition;
     }
 };
